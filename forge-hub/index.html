@@ -8,7 +8,7 @@
   color-scheme:dark;
   --bg:#130e17; --panel:#2f2637; --field:#1f1726; --row:#463a51; --deep:#111111; --canvas:#0c0c0c;
   --text:#ffffff; --muted:#c2c2c2; --muted2:#8ea6be; --faint:#5e4966; --outline:#8f8676; --hair:#463a51;
-  --accent:#8a1ed2; --accent2:#ad42ff; --accent-ink:#ffffff; --glow:rgba(138,30,210,.30); --good:#3ddc84; --warn:#ffbb00; --danger:#ff5a6a;
+  --accent:#8a1ed2; --accent2:#ad42ff; --accent-ink:#ffffff; --plinko-accent:#1e5dd2; --glow:rgba(138,30,210,.30); --good:#3ddc84; --warn:#ffbb00; --danger:#ff5a6a;
   --chipbg:#181818; --shadow:0 14px 27px rgba(0,0,0,.35);
   --ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -33,7 +33,6 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
 svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .blob{position:fixed;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0}
-.blob.a{width:720px;height:460px;left:-160px;top:-200px;background:var(--accent);opacity:.22}
 .blob.b{width:640px;height:420px;right:-160px;bottom:-120px;background:var(--accent2);opacity:.10}
 .wrap{position:relative;z-index:1;max-width:1728px;margin:0 auto;padding-inline:clamp(16px,2.4vw,40px);padding-block:24px 28px;display:flex;flex-direction:column;gap:32px}
 
@@ -123,6 +122,7 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .meta .pr{font-family:var(--mono);color:var(--muted2);white-space:nowrap}
 .acts{display:flex;gap:8px;align-items:center}
 .acts .btn.p,.acts .btn.mute{flex:1}
+.card[data-id="plinko"] .acts .btn.p{background:var(--plinko-accent)}
 .card.planned{border-style:dashed}
 .ph{display:grid;place-items:center;aspect-ratio:378/220;border-radius:12px;background:var(--field);border:1.5px dashed var(--hair);color:var(--faint);max-width:100%}
 .ph div{display:grid;justify-items:center;gap:10px;font-size:10px;font-weight:600;letter-spacing:2px}
@@ -194,7 +194,7 @@ td .acts{justify-content:flex-end;flex-wrap:wrap}
 <symbol id="i-upload" viewBox="0 0 24 24"><path d="M6 20h12M12 16V4m0 0l3.5 3.5M12 4L8.5 7.5"/></symbol>
 </svg>
 
-<div class="blob a"></div><div class="blob b"></div>
+<div class="blob b"></div>
 <div class="wrap">
   <header class="top">
     <nav class="seg" id="nav" aria-label="Sections">
