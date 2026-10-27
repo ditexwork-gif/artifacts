@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+build_dir="$(mktemp -d)"
+trap 'rm -rf "$build_dir"' EXIT
+cp -R forge-hub/. "$build_dir/"
+[[ -f "$build_dir/index.html" ]] || {
+  echo "Expected static entry point at $build_dir/index.html" >&2
+  exit 1
+}
+figma make deploy-preview --build-dir "$build_dir"

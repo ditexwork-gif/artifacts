@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+[[ -f "forge-hub/index.html" ]] || {
+  echo "Expected static entry point at forge-hub/index.html" >&2
+  exit 1
+}
+figma make deploy --build-dir "forge-hub"
