@@ -1,0 +1,455 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Forge Hub</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: Figma "Forge Hub" frame — fixed top bar, hero + continue panel, filter toolbar, 4-up builder grid, status line.
+   Dark-first (Forge editor tokens), light variant for system/explicit light. */
+:root{
+  color-scheme:dark;
+  --bg:#130e17; --panel:#2f2637; --field:#1f1726; --row:#463a51; --deep:#111111; --canvas:#0c0c0c;
+  --text:#ffffff; --muted:#c2c2c2; --muted2:#8ea6be; --faint:#5e4966; --outline:#8f8676; --hair:#463a51;
+  --accent:#8a1ed2; --accent2:#ad42ff; --accent-ink:#ffffff; --glow:rgba(138,30,210,.30); --good:#3ddc84; --warn:#ffbb00; --danger:#ff5a6a;
+  --chipbg:#181818; --shadow:0 14px 27px rgba(0,0,0,.35);
+  --ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  color-scheme:light;
+  --bg:#f4f1f7; --panel:#ffffff; --field:#efe9f4; --row:#e3d9ec; --deep:#e8e1ef; --canvas:#1b1420;
+  --text:#1a1320; --muted:#5a4e64; --muted2:#55708a; --faint:#8a7c96; --outline:#7d725f; --hair:#ddd2e6;
+  --accent:#7a16bf; --accent2:#8a1ed2; --accent-ink:#ffffff; --glow:rgba(138,30,210,.14); --good:#1e9e57; --warn:#b07a00; --danger:#c62f42;
+  --chipbg:#efe9f4; --shadow:0 10px 24px rgba(40,20,60,.10);
+}}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f4f1f7; --panel:#ffffff; --field:#efe9f4; --row:#e3d9ec; --deep:#e8e1ef; --canvas:#1b1420;
+  --text:#1a1320; --muted:#5a4e64; --muted2:#55708a; --faint:#8a7c96; --outline:#7d725f; --hair:#ddd2e6;
+  --accent:#7a16bf; --accent2:#8a1ed2; --accent-ink:#ffffff; --glow:rgba(138,30,210,.14); --good:#1e9e57; --warn:#b07a00; --danger:#c62f42;
+  --chipbg:#efe9f4; --shadow:0 10px 24px rgba(40,20,60,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--ui);font-size:13px;line-height:1.45;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.blob{position:fixed;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0}
+.blob.a{width:720px;height:460px;left:-160px;top:-200px;background:var(--accent);opacity:.22}
+.blob.b{width:640px;height:420px;right:-160px;bottom:-120px;background:var(--accent2);opacity:.10}
+.wrap{position:relative;z-index:1;max-width:1728px;margin:0 auto;padding-inline:clamp(16px,2.4vw,40px);padding-block:24px 28px;display:flex;flex-direction:column;gap:32px}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px;background:var(--panel);border-radius:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:36px;width:auto;display:block}
+.brand b{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:2px;color:var(--accent2)}
+.vdiv{width:1px;height:24px;background:var(--hair)}
+.seg{display:flex;gap:2px;padding:3px;background:var(--deep);border-radius:10px}
+.seg button{border:0;background:transparent;border-radius:7px;padding:6px 12px;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--row);color:var(--text);font-weight:600}
+.seg button:hover{color:var(--text)}
+.top .right{margin-left:auto;flex:1 1 auto;justify-content:flex-end;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.search{display:flex;align-items:center;gap:8px;flex:0 1 320px;min-width:180px;padding:6px 6px 6px 12px;background:var(--field);border-radius:10px;color:var(--faint)}
+.search input{flex:1;min-width:0;border:0;background:transparent;outline:0;color:var(--text);font-size:13px}
+.search input::placeholder{color:var(--faint)}
+.kbd{font-family:var(--mono);font-size:11px;color:var(--muted2);background:var(--panel);border-radius:5px;padding:2px 6px}
+.ib{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer}
+.ib:hover{background:var(--field);color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn.p{background:var(--accent);color:var(--accent-ink)}
+.btn.p:hover{filter:brightness(1.12)}
+.btn.o{background:transparent;border:1px solid var(--outline);color:var(--text)}
+.btn.o:hover{border-color:var(--accent2)}
+.btn.g{background:transparent;color:var(--text)}
+.btn.g:hover{background:var(--field)}
+.btn.mute{background:var(--row);color:var(--muted);cursor:default}
+.btn.danger{background:var(--danger);color:#fff}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:20px}
+.intro{position:relative;overflow:hidden;background:var(--panel);border-radius:16px;padding:36px 40px;display:flex;flex-direction:column;gap:18px}
+.intro::after{content:"";position:absolute;width:460px;height:340px;right:-80px;top:-120px;border-radius:50%;background:var(--accent);opacity:.45;filter:blur(110px);pointer-events:none}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:2px;color:var(--accent2);text-transform:uppercase}
+.intro h1{margin:0;font-size:clamp(30px,3.4vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.01em;text-wrap:balance;position:relative;z-index:1}
+.intro p{margin:0;max-width:62ch;color:var(--muted);font-size:15px;line-height:1.55;position:relative;z-index:1}
+.stats{display:flex;flex-wrap:wrap;gap:16px 32px;padding-top:8px;position:relative;z-index:1}
+.stat{display:flex;flex-direction:column;gap:2px;padding-left:32px;border-left:1px solid var(--hair)}
+.stat:first-child{padding-left:0;border-left:0}
+.stat b{font-family:var(--mono);font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted2)}
+.cont{background:var(--panel);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.cont header{display:flex;justify-content:space-between;align-items:center;padding-bottom:4px}
+.cont h2{margin:0;font-size:15px;font-weight:600}
+.linkbtn{border:0;background:none;color:var(--accent2);font-size:12px;font-weight:500;cursor:pointer;padding:0}
+.crow{display:flex;align-items:center;gap:12px;padding:8px;background:var(--field);border-radius:12px;text-decoration:none;min-width:0}
+.crow:hover{box-shadow:inset 0 0 0 1px var(--accent2)}
+.crow img{width:76px;height:44px;border-radius:6px;object-fit:cover;flex:none}
+.crow .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.crow .t b{font-size:14px;font-weight:600}
+.crow .t span{font-size:12px;color:var(--muted2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .go{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:0 8px;color:var(--text)}
+
+/* toolbar */
+.tb{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
+.tb .l{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap}
+.tb h2{margin:0;font-size:24px;font-weight:700}
+.pill{font-family:var(--mono);font-size:12px;font-weight:700;background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:2px 8px}
+.sel{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border-radius:8px;padding:6px 10px;position:relative}
+.sel span{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.sel select{appearance:none;-webkit-appearance:none;border:0;background:transparent;outline:0;font-size:12px;padding-right:16px;cursor:pointer;color:var(--text)}
+.sel select option{background:var(--panel);color:var(--text)}
+.sel svg{position:absolute;right:8px;width:14px;height:14px;pointer-events:none;color:var(--muted)}
+
+/* grid + cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--hair);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:12px;min-width:0;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow),0 0 0 1px var(--accent2) inset}
+.thumb{display:block;aspect-ratio:378/220;border-radius:12px;overflow:hidden;background:var(--canvas);max-width:100%}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.card:hover .thumb img{transform:scale(1.04)}
+.body{display:flex;flex-direction:column;gap:8px;padding:4px 6px 0;flex:1}
+.nm{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nm h3{margin:0;font-size:18px;font-weight:700}
+.ver{font-family:var(--mono);font-size:11px;color:var(--muted);background:var(--row);border-radius:6px;padding:3px 8px}
+.desc{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:2px}
+.tag{font-family:var(--mono);font-size:10px;color:var(--muted);background:var(--chipbg);border-radius:4px;padding:3px 7px}
+.tag.math{background:rgba(138,30,210,.25);color:var(--accent2)}
+.div{height:1px;background:var(--hair)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 6px;font-size:12px;color:var(--muted)}
+.meta .s{display:flex;align-items:center;gap:6px;min-width:0}
+.meta .s i{width:6px;height:6px;border-radius:50%;background:var(--faint);flex:none}
+.meta .s.on i{background:var(--good)}
+.meta .s span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta .pr{font-family:var(--mono);color:var(--muted2);white-space:nowrap}
+.acts{display:flex;gap:8px;align-items:center}
+.acts .btn.p,.acts .btn.mute{flex:1}
+.card.planned{border-style:dashed}
+.ph{display:grid;place-items:center;aspect-ratio:378/220;border-radius:12px;background:var(--field);border:1.5px dashed var(--hair);color:var(--faint);max-width:100%}
+.ph div{display:grid;justify-items:center;gap:10px;font-size:10px;font-weight:600;letter-spacing:2px}
+.ph i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--panel);font-style:normal;font-size:24px;color:var(--outline)}
+.add{border:1.5px dashed var(--hair);border-radius:16px;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;min-width:0}
+.add .plus{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center}
+.add h3{margin:0;font-size:18px}
+.add p{margin:0;color:var(--muted);max-width:34ch}
+pre.code{margin:0;align-self:stretch;text-align:left;background:var(--canvas);color:#8ea6be;border-radius:10px;padding:12px 14px;font-family:var(--mono);font-size:12px;line-height:1.5;overflow-x:auto}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--muted);background:var(--panel);border-radius:16px}
+
+/* other views */
+.view[hidden]{display:none}
+.panel{background:var(--panel);border-radius:16px;padding:20px 24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel h2{margin:0;font-size:20px}
+.panel p.lead{margin:0;color:var(--muted);max-width:70ch}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--hair);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--hair);vertical-align:middle}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--muted2);white-space:nowrap}
+td .acts{justify-content:flex-end;flex-wrap:wrap}
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:18px}
+.doc{background:var(--panel);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.doc h3{margin:0;font-size:16px;display:flex;align-items:center;gap:8px}
+.doc ul{margin:0;padding-left:18px;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+.doc code{font-family:var(--mono);font-size:11px;background:var(--field);border-radius:4px;padding:1px 5px;color:var(--text);word-break:break-word}
+.log{display:flex;flex-direction:column;gap:0}
+.log div{display:grid;grid-template-columns:150px 70px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.log div:last-child{border-bottom:0}
+.log b{font-weight:600}
+.log .v{font-family:var(--mono);color:var(--accent2)}
+.log span{color:var(--muted)}
+
+/* status + overlays */
+.status{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.status .l{display:flex;align-items:center;gap:8px}
+.status .l i{width:7px;height:7px;border-radius:50%;background:var(--good)}
+.status .r{color:var(--faint)}
+.modal{position:fixed;inset:0;background:rgba(5,3,8,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:40}
+.modal[hidden]{display:none}
+.box{background:var(--panel);border-radius:16px;width:min(620px,100%);padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow);max-height:calc(100% - 32px);overflow:auto}
+.box h2{margin:0;font-size:16px}
+.box p{margin:0;color:var(--muted)}
+.box textarea{width:100%;min-height:200px;background:var(--field);border:0;border-radius:10px;padding:12px;font-family:var(--mono);font-size:11px;resize:vertical;outline:0}
+.box textarea:focus{box-shadow:0 0 0 1px var(--accent2)}
+.box .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--accent);color:#fff;padding:9px 16px;border-radius:8px;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;box-shadow:var(--shadow)}
+.toast.on{opacity:1}
+
+@media (max-width:1180px){.hero{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .intro{padding:24px 20px}.top{padding:10px}.vdiv{display:none}.top .right{margin-left:0;width:100%}.search{flex:1 1 100%}
+  .stat{padding-left:0;border-left:0}.log div{grid-template-columns:1fr;gap:2px}.tb .seg{overflow-x:auto;max-width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M17 17l4 4M3 11a8 8 0 1 0 16 0 8 8 0 0 0-16 0z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-chevr" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h10v12H9zM5 15V3h10"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5zM8 3v5h7V3M7 21v-6h10v6"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M6 20h12M12 16V4m0 0l3.5 3.5M12 4L8.5 7.5"/></symbol>
+</svg>
+
+<div class="blob a"></div><div class="blob b"></div>
+<div class="wrap">
+  <header class="top">
+    <nav class="seg" id="nav" aria-label="Sections">
+      <button data-view="builders" aria-pressed="true">Builders</button>
+      <button data-view="exports" aria-pressed="false">Exports</button>
+      <button data-view="docs" aria-pressed="false">Docs</button>
+      <button data-view="changelog" aria-pressed="false">Changelog</button>
+    </nav>
+    <div class="right">
+      <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search builders, presets…" autocomplete="off" aria-label="Search builders"><span class="kbd">⌘K</span></label>
+      <button class="btn o" id="backupBtn"><svg class="i"><use href="#i-save"/></svg>Backup</button>
+      <button class="btn p" id="newBtn"><svg class="i"><use href="#i-plus"/></svg>New builder</button>
+    </div>
+  </header>
+
+  <!-- BUILDERS -->
+  <main class="view" id="v-builders">
+    <section class="hero">
+      <div class="intro">
+        <span class="eyebrow">Forge Studio · Internal builders</span>
+        <h1>Every Forge builder,<br>one click away.</h1>
+        <p>Design, skin and tune slot, plinko, crash, backgammon and chicken-crossing games. Drafts and presets stay in this browser; exports are version 1 JSON for the game runtime.</p>
+        <div class="stats" id="stats"></div>
+      </div>
+      <aside class="cont" aria-labelledby="contH">
+        <header><h2 id="contH">Continue where you left off</h2><button class="linkbtn" data-goto="exports">View all</button></header>
+        <div id="continue" style="display:flex;flex-direction:column;gap:10px"></div>
+      </aside>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:24px;margin-top:40px">
+      <div class="tb">
+        <div class="l">
+          <h2>Builders</h2><span class="pill" id="livePill"></span>
+          <div class="seg" id="filters" role="group" aria-label="Filter builders"></div>
+        </div>
+        <div class="l">
+          <label class="sel"><span>Sort</span><select id="sort"><option value="recent">Last edited</option><option value="name">Name</option><option value="components">Components</option></select><svg class="i"><use href="#i-chev"/></svg></label>
+          <label class="sel"><span>Theme</span><select id="theme"><option value="system">System</option><option value="dark">Dark</option><option value="light">Light</option></select><svg class="i"><use href="#i-chev"/></svg></label>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+
+  <!-- EXPORTS -->
+  <section class="view panel" id="v-exports" hidden>
+    <h2>Exports &amp; local data</h2>
+    <p class="lead">What each builder has saved in this browser. Copy a draft to move it to another browser or hand it to the game runtime; the builders' own Export button gives the full validated JSON.</p>
+    <div class="tbl"><table><thead><tr><th>Builder</th><th>Draft</th><th>Last saved</th><th>Presets</th><th>Size</th><th></th></tr></thead><tbody id="exRows"></tbody></table></div>
+  </section>
+
+  <!-- DOCS -->
+  <section class="view" id="v-docs" hidden><div class="docs" id="docs"></div></section>
+
+  <!-- CHANGELOG -->
+  <section class="view panel" id="v-changelog" hidden>
+    <h2>Changelog</h2>
+    <div class="log" id="log"></div>
+  </section>
+
+  <footer class="status"><div class="l"><i id="stDot"></i><span id="stText"></span></div><div class="r">Forge Hub · static build, no backend</div></footer>
+</div>
+
+<div class="modal" id="modal" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <h2 id="mTitle"></h2><p id="mText"></p><div id="mBody"></div><div class="row" id="mBtns"></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- manifest: one entry per builder (route = page published next to this hub) ---------- */
+const BUILDERS=[
+  {id:'slot',name:'Slot Forge',version:'v4',route:'slot.html',thumb:'thumbs/slot.jpg',prefix:'sf3',components:18,scenes:null,math:false,
+   desc:'Slot UI editor: reels, frame, tiles and HUD on desktop and mobile layouts. Layout and skin only.',tags:['18 components','4 grids','No math yet'],
+   docs:['Editor: Figma-style right panel, Ctrl+G layer groups, Default theme reset, background fill/tint, Spine “Play when” win/lose rules','Component types <code>frame</code>, <code>reels</code>, <code>counter</code>, <code>banner</code>','Grid templates 3×3, 5×3, 5×4, 6×5 with a visual spin preview','Button shapes and per-state styling (hover, pressed, selected, disabled)','Download HTML bakes presets and assets into a copy; Finalize gives the runtime config'],
+   open:'Paytables, reel strips and RTP simulation are not built yet'},
+  {id:'plinko',name:'Plinko Forge',version:'v4',route:'plinko.html',thumb:'thumbs/plinko.jpg',prefix:'pf',components:18,scenes:9,math:true,
+   desc:'Peg board editor with multiplier and odds math: rows 8 to 16, three risk levels, live ball drop.',tags:['18 components','9 scenes','Game math'],
+   docs:['Editor: Figma-style right panel, Ctrl+G layer groups, Default theme reset, background fill/tint, Spine “Play when” win/lose rules','Multiplier tables for rows 8–16 × risk low / medium / high, fitted to a target RTP','Binomial odds by default; editing a slot switches that table to custom weights','Peg, ball, bucket and history styling with four one-click themes','Export: <code>{version:1, components, layouts, physics, game}</code>'],
+   open:'Multiplier shapes are generated; hand-edit for licensed math'},
+  {id:'crash',name:'Crash Forge',version:'v5',route:'crash.html',thumb:'thumbs/crash.jpg',prefix:'cf',components:13,scenes:11,math:true,
+   desc:'Aviator-style crash editor with playable rounds, two bet panels, an RTP model and accessibility checks.',tags:['13 components','11 scenes','Game math'],
+   docs:['Editor: Figma-style right panel, Ctrl+G layer groups, Default theme reset, background fill/tint, Spine “Play when” win/lose rules','Crash point M = ⌊100·RTP/(1−U)⌋/100, capped; P(reach x) = RTP/x','Live rounds with two bet panels, simulated players and synthesized sounds','Edit / Play modes, colour-vision and text-size previews, checks with Fix buttons','Export adds a <code>ux</code> block for feedback and mobile text scale'],
+   open:'A server runtime must derive crash points from a provably-fair seed'},
+  {id:'backgammon',name:'Backgammon Forge',version:'v4',route:'backgammon.html',thumb:'thumbs/backgammon.jpg',prefix:'bgf',components:23,scenes:13,math:true,
+   desc:'Short backgammon with a rules engine, bot, doubling cube and match play. Greenwood skin included.',tags:['23 components','13 scenes','Game math'],
+   docs:['Editor: Figma-style right panel, Ctrl+G layer groups, Default theme reset, background fill/tint, Spine “Play when” win/lose rules','Full rules engine: forced moves, bar entry, bearing off, gammon and backgammon','Doubling cube with Jacoby, Crawford and match play; heuristic bot','PvP with rake or player vs house with RTP; bot-vs-bot simulation','Greenwood skin with 9-slice panels and its own mobile layout'],
+   open:'Long nardi, seeded dice and matchmaking are not built yet'},
+  {id:'chicken',name:'Chicken Forge',version:'v2',route:'chicken.html',thumb:'thumbs/chicken.jpg',prefix:'ckf',components:15,scenes:11,math:true,
+   desc:'Chicken Road-style crossing game: lane, traps and chicken editor with four difficulty ladders and live play. Chicken Curry kitchen skin with Spine included.',tags:['15 components','11 scenes','Game math'],
+   docs:['Editor: Figma-style right panel, Ctrl+G layer groups, Default theme reset, background fill/tint, Spine “Play when” win/lose rules','Ladder model from the source game: P(stand on lane i) = RTP / multiplier(i), so every cash-out lane returns the same RTP','Four difficulties (20 / 16 / 12 / 10 lanes up to 250x–5000x), editable per lane, with a ladder generator and simulation','Lane canvas: plaques, car / fire / cleaver traps, barriers, lamps, start and finish zones, vector or PNG chicken','Spine roles for chicken, per-lane trap and finish; one-click Chicken Curry pack and kitchen skin'],
+   open:'Provably-fair step outcomes must come from the server; autoplay strategies beyond fixed lane are not built'},
+  {id:'roulette',name:'Roulette Forge',version:'planned',planned:true,math:true,components:0,desc:'Placeholder for a future builder. Shows the planned card until its module exists.',tags:['Planned']},
+  {id:'mines',name:'Mines Forge',version:'planned',planned:true,math:true,components:0,desc:'Placeholder for a future builder. Shows the planned card until its module exists.',tags:['Planned']}
+];
+const LOG=[
+  ['Oct 26, 2026','hub','Versions bumped: Slot v4, Plinko v4, Crash v5, Backgammon v4, Chicken v2'],
+  ['Oct 26, 2026','all','Right sidebar rebuilt like Figma’s Design panel in every builder: Position, Layout, Appearance, Fill, Stroke, Effects, drag-to-scrub numbers, colour picker'],
+  ['Oct 26, 2026','all','Spine “Play when” rules in every builder: pick which animation plays on win, lose, big win and each game event, then back to idle'],
+  ['Oct 26, 2026','bgf','Board frame auto-detected from uploaded art; drag the cyan frame edges and the bar on the stage to line up the play area'],
+  ['Oct 25, 2026','all','Background fill modes (cover, contain, stretch, tile), tint/darken and brightness/blur controls in every builder; Backgammon board frame insets and play-area overlay so uploaded boards line up'],
+  ['Oct 25, 2026','all','Default theme in every builder: one click resets the look and layout to factory and clears every image, ready to upload your own art (Ctrl+Z to undo)'],
+  ['Oct 25, 2026','sf3 · pf · bgf · ckf','Button colours editable in Slot, Plinko, Backgammon and Chicken Forge (state colours, image tint); Ctrl+G layer groups with multi-select'],
+  ['Oct 22, 2026','sf3 · pf · cf · bgf','Slot, Plinko, Crash and Backgammon refreshed with their new theme packs: Sunken Atlantis, Candy Factory, Cosmic Rocket and a second backgammon skin'],
+  ['Oct 22, 2026','ckf v1','Chicken Forge added: crossing-game builder from the chicken-clon source, with the Chicken Curry Spine kitchen skin'],
+  ['Oct 21, 2026','sf3 · pf · cf · bgf','All four builders refreshed to their latest published versions'],
+  ['Oct 20, 2026','pf · cf','Plinko Forge and Crash Forge editors moved to the Forge Figma chrome (cyan and gold); hub copies refreshed'],
+  ['Oct 13, 2026','hub','Forge Hub: one page for all builders, ChatGPT-rendered thumbnails, local draft badges and backup'],
+  ['Oct 2026','bgf v3','Backgammon Forge editor rebuilt to the Figma frame; Greenwood skin and 9-slice rendering'],
+  ['Oct 2026','sf3 v3','Slot Forge editor restyled to the workstation Figma file'],
+  ['Sep 28, 2026','cf v4','Crash Forge UI/UX pass: feedback, onboarding tip, accessibility checks, Edit/Play modes'],
+  ['Sep 2026','pf v3','Plinko Forge design controls: themes, peg and bucket shapes, editable odds'],
+  ['Sep 21, 2026','sf3','Slot Forge started as the first internal builder']
+];
+
+/* ---------- storage helpers (every read guarded) ---------- */
+const $=id=>document.getElementById(id);
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}},
+  keys(){try{return Object.keys(localStorage)}catch(e){return[]}}};
+function local(b){
+  if(b.planned)return{draft:false,presets:0,saved:0,opened:0,size:0};
+  const d=ls.get(b.prefix+'.draft');let presets=0;try{presets=Object.keys(JSON.parse(ls.get(b.prefix+'.presets')||'{}')).length}catch(e){}
+  const size=ls.keys().filter(k=>k.startsWith(b.prefix+'.')).reduce((a,k)=>a+(ls.get(k)||'').length,0);
+  return{draft:!!d,presets,saved:+ls.get('fh.saved.'+b.prefix)||0,opened:+ls.get('fh.opened.'+b.prefix)||0,size};
+}
+function ago(t){if(!t)return'';const s=(Date.now()-t)/1000;if(s<60)return'just now';if(s<3600)return Math.round(s/60)+' min ago';if(s<86400)return Math.round(s/3600)+' h ago';
+  const d=Math.round(s/86400);return d===1?'yesterday':d<7?d+' days ago':new Date(t).toLocaleDateString([],{month:'short',day:'numeric'});}
+function draftLine(L){if(L.draft&&L.saved)return'Draft saved '+ago(L.saved);if(L.draft)return'Draft saved';if(L.opened)return'Opened '+ago(L.opened)+', no draft yet';return'Not opened yet';}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800);}
+async function copy(text,ok){try{await navigator.clipboard.writeText(text);toast(ok);}catch(e){modal({title:'Copy this text',text:'Your browser blocked the clipboard. Select all and copy.',area:text,buttons:[['Close','g']]});}}
+function markOpen(b){ls.set('fh.opened.'+b.prefix,String(Date.now()));}
+
+/* ---------- state ---------- */
+let filter=ls.get('fh.filter')||'all',sort=ls.get('fh.sort')||'recent',query='';
+const FILTERS=[['all','All',b=>true],['math','Game math',b=>b.math&&!b.planned],['layout','Layout only',b=>!b.math&&!b.planned],['planned','Planned',b=>b.planned]];
+
+/* ---------- render ---------- */
+function renderStats(){
+  const live=BUILDERS.filter(b=>!b.planned);
+  const S=[[live.length,'Builders'],[live.reduce((a,b)=>a+b.components,0),'Components'],[live.filter(b=>b.math).length,'With game math'],[2,'Layouts · 1280×720 / 720×1280']];
+  $('stats').innerHTML=S.map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+  $('livePill').textContent=live.length+' live';
+}
+function renderContinue(){
+  const live=BUILDERS.filter(b=>!b.planned).map(b=>({b,L:local(b)}));
+  live.sort((x,y)=>Math.max(y.L.saved,y.L.opened)-Math.max(x.L.saved,x.L.opened));
+  $('continue').innerHTML=live.map(({b,L})=>`<a class="crow" href="${b.route}" data-open="${b.id}">
+      <img src="${b.thumb}" alt="" loading="lazy"><span class="t"><b>${b.name}</b><span>${esc(draftLine(L))}${L.presets?' · '+L.presets+' preset'+(L.presets>1?'s':''):''}</span></span>
+      <span class="go">${L.draft||L.opened?'Resume':'Start'}<svg class="i"><use href="#i-chevr"/></svg></span></a>`).join('');
+}
+function renderFilters(){
+  $('filters').innerHTML=FILTERS.map(([k,l,f])=>`<button data-f="${k}" aria-pressed="${k===filter}">${l}&nbsp;&nbsp;${BUILDERS.filter(f).length}</button>`).join('');
+}
+function cardHTML(b){
+  if(b.planned)return`<article class="card planned"><div class="ph"><div><i>+</i>PLANNED</div></div>
+    <div class="body"><div class="nm"><h3>${b.name}</h3><span class="ver">planned</span></div><p class="desc">${b.desc}</p><div class="tags"><span class="tag">Planned</span></div></div>
+    <div class="div"></div><div class="meta"><span class="s"><i></i><span>Not started</span></span><span class="pr">0 presets</span></div>
+    <div class="acts"><span class="btn mute"><svg class="i"><use href="#i-lock"/></svg>Coming soon</span></div></article>`;
+  const L=local(b);
+  return`<article class="card" data-id="${b.id}">
+    <a class="thumb" href="${b.route}" data-open="${b.id}" aria-label="Open ${b.name}"><img src="${b.thumb}" alt="${b.name} thumbnail" loading="lazy"></a>
+    <div class="body"><div class="nm"><h3>${b.name}</h3><span class="ver">${b.version}</span></div><p class="desc">${b.desc}</p>
+      <div class="tags">${b.tags.map(t=>`<span class="tag${t==='Game math'?' math':''}">${t}</span>`).join('')}</div></div>
+    <div class="div"></div>
+    <div class="meta"><span class="s${L.draft?' on':''}"><i></i><span>${esc(draftLine(L))}</span></span><span class="pr">${L.presets} preset${L.presets===1?'':'s'}</span></div>
+    <div class="acts"><a class="btn p" href="${b.route}" data-open="${b.id}"><svg class="i"><use href="#i-play"/></svg>Open builder</a>
+      <button class="ib" data-copy="${b.id}" title="Copy draft JSON" aria-label="Copy ${b.name} draft"${L.draft?'':' disabled style="opacity:.35;cursor:default"'}><svg class="i"><use href="#i-copy"/></svg></button>
+      <button class="ib" data-reset="${b.id}" title="Clear draft" aria-label="Clear ${b.name} draft"${L.draft?'':' disabled style="opacity:.35;cursor:default"'}><svg class="i"><use href="#i-trash"/></svg></button></div></article>`;
+}
+function renderGrid(){
+  const f=FILTERS.find(x=>x[0]===filter)[2];const q=query.trim().toLowerCase();
+  let list=BUILDERS.filter(f).filter(b=>!q||[b.name,b.desc,...b.tags].join(' ').toLowerCase().includes(q));
+  const rank=b=>{const L=local(b);return Math.max(L.saved,L.opened)};
+  list.sort((a,b)=>(a.planned-b.planned)||(sort==='name'?a.name.localeCompare(b.name):sort==='components'?b.components-a.components:rank(b)-rank(a)));
+  let html=list.map(cardHTML).join('');
+  if(!list.length)html=`<div class="empty">No builder matches “${esc(query)}”.</div>`;
+  else if(filter==='all'||filter==='planned')html+=`<div class="add"><span class="plus"><svg class="i" style="width:22px;height:22px"><use href="#i-plus"/></svg></span><h3>Add a builder</h3>
+    <p>One manifest entry in builders.ts and one module folder in src/builders/. The card, back link and local-state badges come for free.</p>
+    <pre class="code">{ id: 'roulette',\n  name: 'Roulette Forge',\n  version: 'v1',\n  route: '/builders/roulette' }</pre></div>`;
+  $('grid').innerHTML=html;
+}
+function renderExports(){
+  $('exRows').innerHTML=BUILDERS.filter(b=>!b.planned).map(b=>{const L=local(b);return`<tr><td><b>${b.name}</b></td><td>${L.draft?'Saved':'None'}</td><td class="num">${L.saved?ago(L.saved):'—'}</td>
+    <td class="num">${L.presets}</td><td class="num">${L.size?(L.size/1024).toFixed(1)+' KB':'—'}</td>
+    <td><div class="acts"><a class="btn g" href="${b.route}" data-open="${b.id}">Open</a><button class="btn o" data-copy="${b.id}"${L.draft?'':' disabled'}><svg class="i"><use href="#i-copy"/></svg>Copy draft</button></div></td></tr>`}).join('');
+}
+function renderDocs(){
+  $('docs').innerHTML=BUILDERS.filter(b=>!b.planned).map(b=>`<article class="doc"><h3>${b.name}<span class="ver">${b.version}</span></h3><ul>${b.docs.map(d=>`<li>${d}</li>`).join('')}</ul>
+    <p style="margin:0;font-size:12px;color:var(--muted2)">Storage prefix <code>${b.prefix}.*</code> · Next: ${b.open}</p><a class="btn p" style="align-self:flex-start" href="${b.route}" data-open="${b.id}"><svg class="i"><use href="#i-play"/></svg>Open ${b.name}</a></article>`).join('');
+  $('log').innerHTML=LOG.map(([d,v,t])=>`<div><b>${d}</b><span class="v">${v}</span><span>${t}</span></div>`).join('');
+}
+function renderStatus(){
+  const live=BUILDERS.filter(b=>!b.planned);let ok=true;try{localStorage.setItem('fh.t','1');localStorage.removeItem('fh.t')}catch(e){ok=false}
+  const drafts=live.filter(b=>local(b).draft).length;
+  $('stText').textContent=ok?`All ${live.length} builders ready · ${drafts} with a saved draft · storage ${live.map(b=>b.prefix).join(' · ')}`:'Browser storage is blocked here, so drafts and presets will not be kept after reload';
+  $('stDot').style.background=ok?'var(--good)':'var(--warn)';
+}
+function renderAll(){renderStats();renderContinue();renderFilters();renderGrid();renderExports();renderDocs();renderStatus();}
+
+/* ---------- views, theme ---------- */
+function showView(v){if(!['builders','exports','docs','changelog'].includes(v))v='builders';
+  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));
+  for(const k of['builders','exports','docs','changelog'])$('v-'+k).hidden=k!==v;
+  if(v!=='builders')renderAll();window.scrollTo({top:0});}
+function applyTheme(t){if(t==='system')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);$('theme').value=t;}
+
+/* ---------- modal ---------- */
+function modal({title,text='',area=null,buttons=[]}){
+  $('mTitle').textContent=title;$('mText').textContent=text;$('mBody').innerHTML='';
+  let ta=null;if(area!==null){ta=document.createElement('textarea');ta.value=area;ta.id='mArea';ta.spellcheck=false;$('mBody').appendChild(ta);}
+  $('mBtns').innerHTML='';buttons.forEach(([label,kind,fn])=>{const b=document.createElement('button');b.className='btn '+kind;b.textContent=label;b.onclick=()=>{if(!fn||fn(ta)!==false)closeModal();};$('mBtns').appendChild(b);});
+  $('modal').hidden=false;(ta||$('mBtns').lastChild)?.focus();if(ta&&area)ta.select();
+}
+function closeModal(){$('modal').hidden=true;}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+
+/* ---------- actions ---------- */
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]');if(o){const b=BUILDERS.find(x=>x.id===o.dataset.open);if(b)markOpen(b);return;}
+  const c=e.target.closest('[data-copy]');if(c&&!c.disabled){const b=BUILDERS.find(x=>x.id===c.dataset.copy);const d=ls.get(b.prefix+'.draft');if(d){let out=d;try{const j=JSON.parse(d);out=JSON.stringify(j.cfg?{...j.cfg,game:j.game}:j,null,2)}catch(e){}copy(out,b.name+' draft copied');}return;}
+  const r=e.target.closest('[data-reset]');if(r&&!r.disabled){const b=BUILDERS.find(x=>x.id===r.dataset.reset);
+    modal({title:'Clear the '+b.name+' draft?',text:'The working draft in this browser is removed. Saved presets and uploaded images stay. This cannot be undone.',
+      buttons:[['Cancel','g'],['Clear draft','danger',()=>{ls.del(b.prefix+'.draft');ls.del('fh.saved.'+b.prefix);renderAll();toast(b.name+' draft cleared');}]]});return;}
+  const f=e.target.closest('[data-f]');if(f){filter=f.dataset.f;ls.set('fh.filter',filter);renderFilters();renderGrid();return;}
+  const n=e.target.closest('[data-view]');if(n){showView(n.dataset.view);return;}
+  const g=e.target.closest('[data-goto]');if(g){showView(g.dataset.goto);return;}
+});
+$('q').addEventListener('input',e=>{query=e.target.value;if($('v-builders').hidden)showView('builders');renderGrid();});
+$('sort').value=sort;$('sort').addEventListener('change',e=>{sort=e.target.value;ls.set('fh.sort',sort);renderGrid();});
+$('theme').addEventListener('change',e=>{ls.set('fh.theme',e.target.value);applyTheme(e.target.value);});
+document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('q').focus();$('q').select();}
+  else if(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();$('q').focus();}
+  else if(e.key==='Escape'){if(!$('modal').hidden)closeModal();else if(document.activeElement===$('q')){$('q').value='';query='';renderGrid();$('q').blur();}}
+});
+$('backupBtn').addEventListener('click',()=>{
+  const data={};for(const k of ls.keys())if(/^(sf3|pf|cf|bgf|ckf|fh)\./.test(k))data[k]=ls.get(k);
+  const json=JSON.stringify({forgeBackup:1,at:new Date().toISOString(),data},null,2);
+  modal({title:'Backup drafts and presets',text:`${Object.keys(data).length} saved items from all builders. Copy this to keep it, or paste a backup here and restore.`,area:json,
+    buttons:[['Close','g'],['Restore pasted backup','o',ta=>{try{const j=JSON.parse(ta.value);if(j.forgeBackup!==1||typeof j.data!=='object')throw 0;let n=0;
+        for(const[k,v]of Object.entries(j.data))if(/^(sf3|pf|cf|bgf|ckf|fh)\.[\w.]+$/.test(k)&&typeof v==='string'){ls.set(k,v);n++;}renderAll();toast(n+' items restored');}
+        catch(e){toast('That is not a Forge backup');return false;}}],
+      ['Copy backup','p',ta=>{copy(ta.value,'Backup copied');}]]});
+});
+$('newBtn').addEventListener('click',()=>modal({title:'Add a new builder',text:'A builder is one manifest entry plus one module folder. Copy the entry, add the folder, and the hub shows the card, back link and local-state badges.',
+  area:"{\n  id: 'roulette',\n  name: 'Roulette Forge',\n  version: 'v1',\n  route: '/builders/roulette',\n  thumb: 'thumbs/roulette.jpg',\n  prefix: 'rf',\n  components: 0,\n  math: true\n}",
+  buttons:[['Close','g'],['Copy entry','p',ta=>{copy(ta.value,'Manifest entry copied');}]]}));
+window.addEventListener('storage',renderAll);
+window.addEventListener('pageshow',renderAll);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderAll();});
+
+applyTheme(ls.get('fh.theme')||'dark');
+renderAll();
+const h=(location.hash||'').slice(1);if(h)showView(h);
+</script>
+
+</body></html>
