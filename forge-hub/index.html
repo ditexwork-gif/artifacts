@@ -9,7 +9,6 @@
   --bg:#130e17; --panel:#2f2637; --field:#1f1726; --row:#463a51; --deep:#111111; --canvas:#0c0c0c;
   --text:#ffffff; --muted:#c2c2c2; --muted2:#8ea6be; --faint:#5e4966; --outline:#8f8676; --hair:#463a51;
   --accent:#8a1ed2; --accent2:#ad42ff; --accent-ink:#ffffff; --plinko-accent:#1e5dd2; --glow:rgba(138,30,210,.30); --good:#3ddc84; --warn:#ffbb00; --danger:#ff5a6a;
-  --book-cover-start:#2a0d47; --book-cover-mid:#16042a; --book-cover-end:#3a1040; --book-gold:#f6c54d; --book-gold-dark:#8b4a08; --book-jewel:#53ffcd; --book-violet:#7d2bed; --book-shadow:rgba(9,0,29,.8);
   --chipbg:#181818; --shadow:0 14px 27px rgba(0,0,0,.35);
   --ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -77,20 +76,7 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .stat:first-child{padding-left:0;border-left:0}
 .stat b{font-family:var(--mono);font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
 .stat span{font-size:12px;color:var(--muted2)}
-.hero-book{position:absolute;width:clamp(210px,22vw,290px);aspect-ratio:290/380;right:clamp(16px,3vw,44px);top:50%;transform:translateY(-50%) rotate(5deg);z-index:1;pointer-events:none}
-.book-glow{position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(circle,var(--book-jewel) 0,rgba(83,255,205,.24) 18%,rgba(125,43,237,.4) 42%,transparent 72%);filter:blur(38px);mix-blend-mode:screen;opacity:.8}
-.book-volume{position:absolute;inset:5% 8%;border-radius:12px;background:linear-gradient(135deg,var(--book-cover-start),var(--book-cover-mid) 70%,var(--book-cover-end));box-shadow:8px 18px 28px var(--book-shadow),0 0 44px rgba(83,255,205,.12)}
-.book-pages{position:absolute;inset:7% -5% 3% 6%;border-radius:8px;background:repeating-linear-gradient(180deg,#fff4c9 0 2px,#d9b96d 2px 4px);box-shadow:5px 8px 12px var(--book-shadow);transform:translate(8px,8px);z-index:-1}
-.book-spine{position:absolute;inset:0 auto 0 0;width:18%;border-radius:12px 0 0 12px;background:linear-gradient(90deg,var(--book-gold-dark),var(--book-gold),var(--book-gold-dark));box-shadow:inset -4px 0 8px rgba(42,13,71,.8)}
-.book-edge{position:absolute;inset:5%;border:5px solid var(--book-gold);border-radius:9px;box-shadow:0 0 0 2px var(--book-gold-dark),inset 0 0 0 3px rgba(246,197,77,.28)}
-.book-panel{position:absolute;inset:13% 14% 13% 23%;border-radius:6px;background:linear-gradient(145deg,#a440ff,var(--book-violet) 45%,#321067);border:3px solid var(--book-gold-dark);box-shadow:inset 0 0 18px rgba(255,255,255,.25),0 0 0 4px var(--book-gold)}
-.book-gem{position:absolute;width:38%;aspect-ratio:1;left:53%;top:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg,#fff0a1,var(--book-gold-dark));clip-path:polygon(50% 0,61% 28%,88% 12%,72% 39%,100% 50%,72% 61%,88% 88%,61% 72%,50% 100%,39% 72%,12% 88%,28% 61%,0 50%,28% 39%,12% 12%,39% 28%);filter:drop-shadow(0 5px 5px var(--book-shadow))}
-.book-gem::after{content:"";position:absolute;inset:28%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eafff9,var(--book-jewel) 30%,#078c82 72%);box-shadow:0 0 0 3px var(--book-gold-dark),0 0 14px var(--book-jewel)}
-.book-corner{position:absolute;width:18%;aspect-ratio:1;border-color:var(--book-gold);border-style:solid}
-.book-corner.tl{left:4%;top:4%;border-width:6px 0 0 6px;border-radius:10px 0 0}
-.book-corner.tr{right:4%;top:4%;border-width:6px 6px 0 0;border-radius:0 10px 0 0}
-.book-corner.bl{left:4%;bottom:4%;border-width:0 0 6px 6px;border-radius:0 0 0 10px}
-.book-corner.br{right:4%;bottom:4%;border-width:0 6px 6px 0;border-radius:0 0 10px}
+.hero-mascot{position:absolute;width:min(450px,45%);height:auto;right:0;top:-59px;z-index:1;pointer-events:none;filter:brightness(.93) contrast(1.3) drop-shadow(0 14px 22px rgba(9,0,29,.42))}
 .cont{background:var(--panel);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .cont header{display:flex;justify-content:space-between;align-items:center;padding-bottom:4px}
 .cont h2{margin:0;font-size:15px;font-weight:600}
@@ -192,7 +178,7 @@ td .acts{justify-content:flex-end;flex-wrap:wrap}
 @media (max-width:1180px){.hero{grid-template-columns:1fr}}
 @media (max-width:640px){
   .intro{padding:24px 20px}.top{padding:10px}.vdiv{display:none}.top .right{margin-left:0;width:100%}.search{flex:1 1 100%}
-  .intro>h1,.intro>p,.intro>.eyebrow,.intro>.stats{max-width:78%}.hero-book{width:170px;right:-55px;opacity:.55}
+  .intro>h1,.intro>p,.intro>.eyebrow,.intro>.stats{max-width:78%}.hero-mascot{width:210px;right:-30px;top:-10px;opacity:.6}
   .stat{padding-left:0;border-left:0}.log div{grid-template-columns:1fr;gap:2px}.tb .seg{overflow-x:auto;max-width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -235,13 +221,7 @@ td .acts{justify-content:flex-end;flex-wrap:wrap}
         <h1>Every Forge builder,<br>one click away.</h1>
         <p>Design, skin and tune slot, plinko, crash, backgammon and chicken-crossing games. Drafts and presets stay in this browser; exports are version 1 JSON for the game runtime.</p>
         <div class="stats" id="stats"></div>
-        <div class="hero-book" aria-hidden="true">
-          <div class="book-glow"></div>
-          <div class="book-volume">
-            <i class="book-pages"></i><i class="book-spine"></i><i class="book-edge"></i><i class="book-panel"></i><i class="book-gem"></i>
-            <i class="book-corner tl"></i><i class="book-corner tr"></i><i class="book-corner bl"></i><i class="book-corner br"></i>
-          </div>
-        </div>
+        <img class="hero-mascot" src="kangaroo.png" alt="" aria-hidden="true">
       </div>
       <aside class="cont" aria-labelledby="contH">
         <header><h2 id="contH">Continue where you left off</h2><button class="linkbtn" data-goto="exports">View all</button></header>
