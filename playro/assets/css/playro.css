@@ -1600,18 +1600,6 @@ svg.mi{display:block;flex:none}
 }
 .spin .game.pick{animation:pickout .95s cubic-bezier(.3,.7,.2,1) forwards;z-index:6}
 
-/* stories at half size */
-.story,.story:hover{width:74px;height:108px;border-radius:10px}
-#stories{gap:10px}
-.stbars{left:6px;right:6px;top:6px;gap:2px}
-.stbars i{height:2px}
-.stx{right:5px;top:12px;padding:1px 4px;border-radius:4px;font-size:9px}
-.stplay{left:25px;top:30px;width:24px;height:24px}
-.stplay svg{width:10px;height:10px}
-.story .stinfo{left:6px;right:6px;bottom:6px}
-.story .stu{gap:4px;margin-bottom:3px}
-.story .stu>b{width:20px;height:20px;border-width:1.5px}
-.story .stu>span{font-size:9px;white-space:nowrap}
-.story .stu small,.story .stinfo>small{display:none}
-.story .stinfo>strong{font-size:11px;line-height:1.1;white-space:nowrap}
-.story .stinfo{top:auto}
+/* stories 25% smaller than the original 148x216 cards */
+.story{zoom:.75}
+#stories{gap:14px}
