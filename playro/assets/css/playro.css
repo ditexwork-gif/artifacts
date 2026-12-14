@@ -1717,3 +1717,7 @@ svg.mi{display:block;flex:none}
 }
 .win.new{animation:none}
 .win:hover{transform:none}
+
+/* ---- Animated win stories: clip sits on the picture, under the dark gradient and the texts ---- */
+.story>.gvid,.stcard>.gvid{z-index:0}
+.story:hover>.gvid{transform:none}
