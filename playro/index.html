@@ -94,7 +94,7 @@
     <div class="bw-coins" id="bwcoins" aria-hidden="true"></div>
     <div class="bw-panel"></div>
     <div class="bw-top">
-      <img class="bw-ic" src="assets/gen/bigwin-trophy.webp" alt="">
+      <img class="bw-ic" src="assets/gen/bigwin-trophy2.webp" alt="">
       <p class="bw-big">BIG<br>WIN</p>
       <div class="bw-hd"><small>Recent Biggest Win</small><b>1 000 000,86€</b></div>
     </div>
@@ -249,9 +249,10 @@
 
   /* ---- data ---- */
   const slides=[
-    {img:G+'hero-spins.webp',tag:'Every Friday',big:'1000',t:'Free spins',sub:'Shared across the week’s top slots. No promo code needed.',cta:'Get my spins'},
-    {img:G+'hero-welcome.webp',tag:'Welcome offer',big:'500€',t:'Welcome bonus',sub:'100% on your first deposit, plus 100 free spins.',cta:'Join now'},
-    {img:G+'hero-sport.webp',tag:'Sport',big:'50€',t:'Free bet',sub:'Place your first bet on any top match and get a free bet back.',cta:'Bet now'}
+    {img:G+'hero2-spins.webp',tag:'Every Friday',big:'1000',t:'Free spins',sub:'Shared across the week’s top slots. No promo code needed.',cta:'Get my spins'},
+    {img:G+'hero2-welcome.webp',tag:'Welcome offer',big:'500€',t:'Welcome bonus',sub:'100% on your first deposit, plus 100 free spins.',cta:'Join now'},
+    {img:G+'hero2-casino.webp',tag:'Live casino',big:'10%',t:'Weekly cashback',sub:'Play roulette, blackjack and game shows and get 10% back every Monday.',cta:'Play live'},
+    {img:G+'hero2-sport.webp',tag:'Sport',big:'50€',t:'Free bet',sub:'Place your first bet on any top match and get a free bet back.',cta:'Bet now'}
   ];
   const cats=[['Sport','+506 Events','sport',1],['Slots','+5026 Games','slots'],['Live','+506 Events','live'],['Casino','','casino'],['P2P','','p2p'],['Promo','','promo']];
   const names={astropop:'Astropop',clovers:'7 Clovers of Fortune',charming:'Charming Lady’s Boom',bigbass:'Big Bass Boxing Bonus Round',madame:'Madame Destiny Megaways',cleo:'Cleo Legends of Egypt',lezeus:'Le Zeus',duck:'Duck Hunters',deadoralive:'Dead or Alive 2',coinsra:'Coins of Ra Deluxe',bonanza:'Bonanza Trillion',bookdead:'Book of Dead',c1:'Quantum Baccarat',c2:'Gravity Blackjack',c3:'Mega Fire Blaze Roulette',c4:'Mega Roulette',c5:'Casino Hold’em',c6:'Teen Patti',chonkykong:'Chonky Kong: Hold & Win',sweetbonanza:'Sweet Bonanza 1000',starlight:'Starlight Christmas',crazytime:'Crazy Time',lebandit:'Le Bandit',wanted:'Wanted Dead or a Wild',olympusscatter:'Gates of Olympus Super Scatter',blastbass:'Blast the Bass',bookofra:'Book of Ra Deluxe',olympus1000:'Gates of Olympus 1000',luckylads:'Lucky Lads Hold and Win',santa:'Return to Santa',jackpotbandit:'Jackpot Bandit',killkin:'Killkin Hold & Respin',hellofadeal:'Hell of a Deal',anubis:'Hacked Hand of Anubis',traintohell:'Train to Hell',atlantis:'The Atlantis Throne Hold & Win',gravitywheel:'Gravity Wheel',fortuneroulette:'Fortune Roulette',colorgame:'Color Game Bonanza',blackjack:'Blackjack',monopolyroulette:'Monopoly Roulette',moneytime:'Money Time',xxxtreme:'XXXtreme Lightning Roulette',bigballer:'Monopoly Big Baller',grandblackjack:'Grand Bonus Blackjack',olympusroulette:'Gates of Olympus Roulette',icefishing:'Ice Fishing',monopoly:'Monopoly'};
@@ -262,7 +263,7 @@
   const casino=['crazytime','blackjack','xxxtreme','gravitywheel','olympusroulette','bigballer','fortuneroulette','grandblackjack','monopoly','colorgame','icefishing','moneytime','monopolyroulette'];
   const leagues=[['ucl','UEFA<br>Champions League'],['epl','England Premiere<br>League'],['nba','NBA'],['laliga','La Liga'],['valorant','Valorant'],['nhl','NHL'],['bundesliga','Bundesliga'],['dota','Dota 2'],['seriea','Italian Serie A']];
   const provs=[['egt','EGT Interactive'],['egtdigital','EGT Digital'],['playngo','Play’n GO'],['pragmatic','Pragmatic Play'],['endorphina','Endorphina']];
-  const tours=[['spin','Golden Spin Rush','3 000 €',5.2,'272'],['cruise','Winter Cruise','140 000 €',27.5,'118'],['race','Lucky Races','240 000 €',1.1,'305'],['dealer','Live Dealer Cup','50 000 €',49.7,'197'],['spin','Daily Sprint','500 FS',12.3,'332']];
+  const tours=[['spin','Golden Spin Rush','3 000 €',5.2,'272'],['cruise','Winter Cruise','140 000 €',27.5,'118'],['race','Lucky Races','240 000 €',1.1,'305'],['dealer','Live Dealer Cup','50 000 €',49.7,'197'],['sprint','Daily Sprint','500 FS',12.3,'332']];
   const p2p=[['Domino','domino'],['Backgammon','backgammon'],['Bura','bura']];
 
 
@@ -300,14 +301,22 @@
   const money=v=>v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' €';
   const stamp=()=>new Date().toLocaleString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).replace(',','');
   const addTx=(k,a,st)=>{user.tx.unshift({k,a,s:st,d:stamp()});user.tx=user.tx.slice(0,30);save();};
+  const EYE0='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 6.2A9.9 9.9 0 0 1 12 6c5 0 8.5 4 9.5 6a12 12 0 0 1-2.6 3.4M6.4 7.6A12.300 12.300 0 0 0 2.500 12c1 2 4.500 6 9.500 6 1.500 0 2.900-.4 4.100-1"/><path d="M9.900 9.900a3 3 0 0 0 4.200 4.200"/></svg>',
+    EYE1='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 12c1-2 4.500-6 9.500-6s8.500 4 9.500 6c-1 2-4.500 6-9.500 6s-8.500-4-9.500-6z"/><circle cx="12" cy="12" r="3"/></svg>',
+    BELL='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.500a1.500 1.500 0 0 1 1.500 1.500v.6A6 6 0 0 1 18 10.400V14l1.700 2.600a.9.900 0 0 1-.8 1.400H5.100a.9.900 0 0 1-.8-1.400L6 14v-3.600A6 6 0 0 1 10.500 4.600V4A1.500 1.500 0 0 1 12 2.500z"/><path d="M9.800 19.500h4.400a2.200 2.200 0 0 1-4.400 0z"/></svg>';
+  let bellNew=true;
+  const NOTES=[['Welcome bonus is waiting','50 free spins on your first deposit','2m ago'],['Weekly race started','Prize pool 25 000 €, ends Sunday','1h ago'],['Cashback credited','Your 10% weekly cashback is ready','Yesterday']];
+  const closeBell=()=>{const p=$('npop');if(p)p.remove();const b=document.querySelector('.hbell');if(b)b.setAttribute('aria-expanded','false');};
+  document.addEventListener('pointerdown',e=>{if($('npop')&&!e.target.closest('.hbellw'))closeBell();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBell();});
   const drawUser=()=>{
     document.querySelector('.hdr').classList.toggle('in',!!user);
     $('acts').innerHTML=user
-      ?`<button class="bal" data-act="acct" data-v="history" aria-label="Balance"><small>Balance</small><b id="bal">${money(user.bal)}</b></button><button class="dep" data-act="acct" data-v="deposit">Deposit</button><button class="ava" data-act="acct" data-v="menu" aria-label="Open profile menu">${av(user.av||0)}</button>`
+      ?`<span class="hbal"><button class="hbeye" data-act="hidebal" aria-label="${hideBal?'Show':'Hide'} balance" aria-pressed="${hideBal}">${hideBal?EYE1:EYE0}</button><button class="bal" data-act="acct" data-v="history" aria-label="Balance, open history"><b id="bal">${hideBal?'••••••':money(user.bal)}</b></button></span><button class="dep" data-act="acct" data-v="deposit">Deposit</button><span class="hbellw"><button class="hbell${bellNew?' new':''}" data-act="bell" aria-label="Notifications" aria-expanded="false">${BELL}<i></i></button></span><button class="huser" data-act="acct" data-v="menu" aria-label="Open profile menu"><span>${esc(user.name)}</span><span class="ava">${av(user.av||0)}</span></button>`
       :`<button class="login" data-auth="login">Log In</button><button class="join" data-auth="join">Join</button>`;
   };
   const setBal=to=>{const from=user.bal,t0=performance.now();user.bal=to;save();
-    const tick2=t=>{const k=calm?1:Math.min(1,(t-t0)/500),v=money(from+(to-from)*k),el=$('bal'),pm=$('pmbal');if(el)el.textContent=v;if(pm&&!hideBal)pm.textContent=v;if(k<1)requestAnimationFrame(tick2);};requestAnimationFrame(tick2);};
+    const tick2=t=>{const k=calm?1:Math.min(1,(t-t0)/500),v=money(from+(to-from)*k),el=$('bal'),pm=$('pmbal');if(el&&!hideBal)el.textContent=v;if(pm&&!hideBal)pm.textContent=v;if(k<1)requestAnimationFrame(tick2);};requestAnimationFrame(tick2);};
   drawUser();
 
   /* ---- icons ---- */
@@ -498,7 +507,7 @@
   if(!calm)setInterval(()=>{if(heroHover||document.hidden||!$('ov').hidden||!$('acct').hidden||!$('stv').hidden)return;heroT+=1;if(heroT>=6)go(1);},1000);
 
   /* ---- categories ---- */
-  $('cats').innerHTML=cats.map(([n,s,k,hot])=>`<a href="#" class="cat${s?'':' nosub'}">${hot?`<span class="hot"><img src="${F}hot_icon.svg" alt="">Hot</span>`:''}<img class="pic" src="${G}cat-${k}.webp" alt=""><b>${n}</b>${s?`<small>${s}</small>`:''}</a>`).join('');
+  $('cats').innerHTML=cats.map(([n,s,k,hot])=>`<a href="#" class="cat${s?'':' nosub'}">${hot?`<span class="hot"><img src="${F}hot_icon.svg" alt="">Hot</span>`:''}<img class="pic" src="${G}cat2-${k}.webp" alt=""><b>${n}</b>${s?`<small>${s}</small>`:''}</a>`).join('');
 
   /* ---- game cards ---- */
   const star='<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z" stroke-linejoin="round"/></svg>';
@@ -591,13 +600,13 @@
 
   /* ---- tournaments with live countdown ---- */
   const t0=Date.now();
-  $('tours').innerHTML=tours.map(([c,n,p,h,id])=>`<div class="tour"><div class="tt"><span class="id">${id}</span><span class="timer" data-end="${t0+h*3600e3}"></span></div><h3>${n}</h3><div class="phw"><img class="ph" src="${G}tour-${c}.webp" alt="" loading="lazy"></div><div class="prize">Prize Pool<b>${p}</b></div><a href="#" class="part" data-act="part">Participate</a></div>`).join('');
+  $('tours').innerHTML=tours.map(([c,n,p,h,id])=>`<div class="tour"><div class="tt"><span class="id">${id}</span><span class="timer" data-end="${t0+h*3600e3}"></span></div><h3>${n}</h3><div class="phw"><img class="ph" src="${G}tour2-${c}.webp" alt="" loading="lazy"></div><div class="prize">Prize Pool<b>${p}</b></div><a href="#" class="part" data-act="part">Participate</a></div>`).join('');
   const p2=n=>String(n).padStart(2,'0'),cell=(v,l)=>`<span>${p2(v)}<small>${l}</small></span>`;
   const tick=()=>document.querySelectorAll('.timer').forEach(el=>{const s=Math.max(0,Math.floor((+el.dataset.end-Date.now())/1000));el.innerHTML=[cell(Math.floor(s/86400),'DAY'),cell(Math.floor(s/3600)%24,'HOURS'),cell(Math.floor(s/60)%60,'MIN'),cell(s%60,'SEC')].join(':');});
   tick();setInterval(tick,1000);
 
   /* ---- p2p ---- */
-  $('p2p').innerHTML=p2p.map(([n,k])=>`<div class="pg"><b>${n}</b><a href="#" data-act="p2p" data-n="${n}">Play Now</a><img src="${G}p2p-${k}.webp" alt=""></div>`).join('');
+  $('p2p').innerHTML=p2p.map(([n,k])=>`<div class="pg"><b>${n}</b><a href="#" data-act="p2p" data-n="${n}">Play Now</a><img class="pgbg" src="${G}p2p2-${k}.webp" alt=""></div>`).join('');
 
 
   /* ---- stories ---- */
@@ -668,7 +677,9 @@
     acctclose:()=>closeMenu(),
     acctback:()=>{if(atab==='menu')closeMenu();else{atab='menu';drawAcct();}},
     authback:()=>authBack(),
-    hidebal:()=>{hideBal=!hideBal;drawAcct();},
+    hidebal:()=>{hideBal=!hideBal;drawUser();if(!$('acct').hidden||document.querySelector('#cab:not([hidden])'))drawAcct();},
+    bell:b=>{if($('npop')){closeBell();return;}bellNew=false;b.classList.remove('new');b.setAttribute('aria-expanded','true');
+      b.parentNode.insertAdjacentHTML('beforeend',`<div class="npop" id="npop" role="dialog" aria-label="Notifications"><h3>Notifications</h3>${NOTES.map(([t,d,w])=>`<div class="nrow"><i></i><span><b>${t}</b><small>${d}</small></span><time>${w}</time></div>`).join('')}<p>Sample notifications for the mock-up.</p></div>`);},
     promogo:()=>{const v=$('pcode').value.trim();if(!v){const f=$('pcode').closest('.fld');f.classList.add('bad');f.querySelector('em').textContent='Enter a code';return;}toast('Promo code “'+v.slice(0,20)+'” applied (demo).','ok');atab='menu';drawAcct();},
     lmode:b=>{lmode=b.dataset.v;drawAuth();},
     promotoggle:()=>{$('promobox').hidden=!$('promobox').hidden;if(!$('promobox').hidden)$('f-promo').focus();},
