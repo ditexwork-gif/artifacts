@@ -21,16 +21,12 @@
 <div class="body">
 
 <aside class="side" aria-label="Menu">
-  <div class="promos">
-    <a href="#" class="promo"><small>Promo</small><b>Bonus<br>5 000€</b></a>
-    <a href="#" class="promo"><small>Promo</small><b>Bonus<br>5 000€</b></a>
-    <img class="nx" src="assets/fig/nav_promo_next.svg" alt="">
-  </div>
+  <a href="#" class="dbonus" data-go="sec-tours" aria-label="Daily Bonus 2000 euro"><img src="assets/gen/cat-promo.webp" alt=""><span class="l"><b>Daily Bonus</b><strong>2000€</strong></span></a>
   <button class="collapse" id="collapse" aria-label="Collapse menu"><img src="assets/fig/nav_collapse.svg" alt="" width="13" height="8"></button>
   <nav class="nav">
     <a href="#" class="on"><span class="ic"><img src="assets/fig/nav_home.svg" alt=""></span><span class="l">Home</span></a>
     <a href="#" id="sportlink"><span class="ic"><img src="assets/fig/nav_sport.svg" alt=""></span><span class="l">Sport</span><img class="chev" src="assets/fig/nav_chev.svg" alt=""></a>
-    <div class="sub" id="sportsub" hidden><a href="#">Football</a><a href="#">Basketball</a><a href="#">Tennis</a><a href="#">Esports</a></div>
+    <div class="sub" id="sportsub" hidden><a href="#" data-go="sec-matches">Football</a><a href="#" data-go="sec-leagues">Basketball</a></div>
     <a href="#"><span class="ic"><img src="assets/fig/nav_live.svg" alt="" width="36" height="36"></span><span class="l">Live</span></a>
     <a href="#"><span class="ic"><img src="assets/fig/nav_slots.svg" alt="" width="36" height="36"></span><span class="l">Slots</span></a>
     <a href="#"><span class="ic"><img src="assets/fig/nav_casino.svg" alt="" width="36" height="36"></span><span class="l">Casino</span></a>
@@ -40,8 +36,10 @@
       <a href="#"><span class="ic"><img class="s" src="assets/fig/nav_missions.svg" alt=""></span><span class="l">Missions</span></a>
       <a href="#"><span class="ic"><img class="s" src="assets/fig/nav_vip.svg" alt=""></span><span class="l">VIP Club</span></a>
     </div>
+    <a href="#" class="fstile" data-go="sec-tours" aria-label="Daily bonus: 22 free spins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-2-4-7-3-5 0M12 7c2-4 7-3 5 0"/></svg></a>
     <a href="#"><span class="ic"><img src="assets/fig/nav_promo.svg" alt="" width="36" height="36"></span><span class="l">Promotions</span></a>
   </nav>
+  <a href="#" class="approw" data-act="soon"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.500l8-1.100v7.100H3zM12 4.300l9-1.300v8.500h-9zM3 12.500h8v7.100l-8-1.100zM12 12.500h9V21l-9-1.300z"/></svg></i><span class="l"><b>Playro for Windows</b><small><em>200 Points</em> bonus for installing the app</small></span><svg class="go2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
   <div class="foot">
     <a href="#" data-act="soon"><img class="flag" src="assets/fig/flag_en.webp" alt=""><span class="l">English</span></a>
     <a href="#" data-act="support"><span class="ic" style="width:42px;height:42px;display:grid;place-items:center"><img src="assets/fig/nav_support.svg" alt=""></span><span class="l">Support</span></a>
@@ -85,6 +83,7 @@
   <section class="wheel" aria-label="Don't know what to play" id="sec-wheel">
     <img class="ring b" src="assets/fig/wheel_ring2.svg" alt="">
     <img class="ring a" src="assets/fig/wheel_ring1.svg" alt="">
+    <i class="wave"></i><i class="wave"></i><i class="wave"></i>
     <div class="hd"><small>Explore</small><b>Don’t Know What To Play</b></div>
     <div class="spin" id="spin"></div>
     <button class="lucky" id="lucky">Get Lucky</button>
@@ -327,7 +326,7 @@
   const socs3=()=>`<div class="or">OR</div><div class="soc3">${[['Google','<b>G</b>'],['Telegram',svg('<path d="M21 4L3 11l6 2 2 6 3-4 4 3z"/><path d="M9 13l8-6"/>')],['Wallet',svg('<path d="M4 8h14a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h10"/><circle cx="16" cy="14" r="1.2"/>')]].map(([n,i])=>`<button type="button" class="soc" data-soc="${n}" aria-label="Continue with ${n}">${i}</button>`).join('')}</div>`;
   const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
   const forms={
-    'login.pass':()=>fi('f-user','Username')+fpw('f-pass','Password')+`<div class="mlinks"><button type="button" class="lsms" data-act="lmode" data-v="sms">${IC.phone}Log in With SMS</button><a href="#" data-act="forgot">Forgot Password</a></div>`+sub('Log In'),
+    'login.pass':()=>fi('f-user','Username')+fpw('f-pass','Password')+`<div class="mlinks"><button type="button" class="lsms" data-act="lmode" data-v="sms">${IC.phone}Log in With SMS</button><a href="#" data-act="forgot">Forgot Password</a></div>`+sub('Log In')+`<p class="demohint">Demo login: <b>admin</b> / <b>admin</b></p>`,
     'login.sms':()=>fi('f-phone','Phone Number','tel',' inputmode="numeric"')+`<div class="mlinks"><button type="button" class="lsms" data-act="lmode" data-v="pass">${IC.user}Log in with password</button><span></span></div>`+sub('Send Code'),
     'join.1':()=>fi('f-email','Email','email')+fi('f-user','Username')+fpw('f-pass','Password')+chkb('f-chk','I am over 25 years old and I accept the <a href="#" data-act="soon">agreement with offer contract</a>','agree')+`<button type="button" class="promolink" data-act="promotoggle">${IC.gift}I have Promo Code</button><div id="promobox" hidden>${fi('f-promo','Promo Code')}</div>`+sub('Continue')+socs3(),
     'join.2':()=>fi('f-name','Name')+fi('f-sur','Surname')+`<div class="g2">${sbox('f-ctry','Country',CTRY)}${sbox('f-cit','Citizenship',CTRY)}</div>`+fi('f-pid','Personal ID Number','text',' inputmode="numeric"')+`<div class="g3" id="dob">${sbox('f-d','Day',Array.from({length:31},(_,i)=>i+1),17)}${sbox('f-m','Month',MON,'December')}${sbox('f-y','Year',Array.from({length:70},(_,i)=>2008-i),1995)}</div><em class="doberr" id="doberr"></em>`+sub('Continue'),
@@ -355,7 +354,7 @@
   const V={email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),min:n=>v=>v.trim().length>=n,digits:n=>v=>v.replace(/\D/g,'').length>=n};
   const check=(id,ok,msg)=>err(id,ok($(id).value)?'':msg);
   $('af').addEventListener('submit',e=>{e.preventDefault();let ok=true;const B=$('msub');
-    if(mode==='login'&&lmode==='pass'){ok=check('f-user',V.min(3),'Enter your username')&&ok;ok=check('f-pass',V.min(6),'Password must be at least 6 characters')&&ok;if(ok){const n=$('f-user').value.trim().slice(0,18);busy(B,()=>finish(n,false));}return;}
+    if(mode==='login'&&lmode==='pass'){ok=check('f-user',V.min(1),'Enter your username')&&ok;ok=check('f-pass',V.min(1),'Enter your password')&&ok;if(!ok)return;if($('f-user').value.trim().toLowerCase()!=='admin'||$('f-pass').value!=='admin'){err('f-user',' ');err('f-pass','Wrong username or password. Demo login: admin / admin');return;}busy(B,()=>finish('admin',false));return;}
     if(mode==='login'){ok=check('f-phone',V.digits(7),'Enter a valid phone number');if(ok){const d=$('f-phone').value.replace(/\D/g,'');openOtp(d.slice(0,3)+'***'+d.slice(-3),()=>finish('Player'+d.slice(-4),false));}return;}
     if(step===1){ok=check('f-email',V.email,'Enter a valid email address')&&ok;ok=check('f-user',V.min(3),'Username needs at least 3 characters')&&ok;ok=check('f-pass',V.min(6),'Password must be at least 6 characters')&&ok;ok=err('f-chk',$('f-chk').checked?'':'Please accept to continue')&&ok;
       if(ok){reg.email=$('f-email').value.trim();reg.user=$('f-user').value.trim().slice(0,18);busy(B,()=>{step=2;drawAuth();});}return;}
@@ -534,15 +533,34 @@
   const wthumb=k=>gen.has(k)?simg(k):`${F}slot_${k}.webp`;let lastWin=-1;
   const AZ='ABCDEFGHJKLMNPRSTUVWXYZ';
   const win=fresh=>{const x=rnd(8,95),bet=rnd(40,900);let gi;do{gi=Math.floor(rnd(0,winGames.length));}while(gi===lastWin);lastWin=gi;const [gn,gk]=winGames[gi];return `<div class="win${fresh?' new':''}"><img src="${wthumb(gk)}" alt=""><div class="who"><small>${AZ[Math.floor(rnd(0,23))]}${AZ[Math.floor(rnd(0,23))]}*****${Math.floor(rnd(100,999))}</small>${gn}</div><div class="r"><b>${(bet*x).toFixed(1)} €</b>${x.toFixed(2)}x</div></div>`;};
-  $('feed').innerHTML=Array.from({length:5},()=>win()).join('');
-  setInterval(()=>{if(document.hidden)return;const f=$('feed');if(f.scrollLeft>20)return;f.insertAdjacentHTML('afterbegin',win(true));if(f.children.length>8)f.lastElementChild.remove();},4200);
+  /* moving carousel: the row drifts left without stopping; a card that leaves on the left comes back on the right as a new win */
+  {const f=$('feed');f.innerHTML=Array.from({length:12},()=>win()).join('');
+    const tpl=document.createElement('template'),fresh=()=>{tpl.innerHTML=win();return tpl.content.firstElementChild;};
+    const gap=()=>parseFloat(getComputedStyle(f).columnGap)||0,wOf=e=>e.getBoundingClientRect().width/((f.getBoundingClientRect().width/f.offsetWidth)||1)+gap();
+    let pos=0,last=0,hold=0,over=false,seen=true;
+    const settle=()=>{let n=0;while(f.children.length>2&&f.scrollLeft>=wOf(f.firstElementChild)+wOf(f.children[1])&&n++<6){const w=wOf(f.firstElementChild);f.firstElementChild.remove();f.appendChild(fresh());f.scrollLeft-=w;}
+      n=0;while(f.scrollLeft<4&&n++<6){const e=fresh();f.lastElementChild.remove();f.insertBefore(e,f.firstElementChild);f.scrollLeft+=wOf(e);}pos=f.scrollLeft;};
+    f.scrollLeft=wOf(f.firstElementChild);pos=f.scrollLeft;
+    const stop=ms=>{hold=performance.now()+ms;};
+    f.addEventListener('pointerenter',()=>over=true);f.addEventListener('pointerleave',()=>{over=false;stop(300);});
+    f.addEventListener('pointerdown',()=>stop(2500));f.addEventListener('wheel',()=>stop(1500),{passive:true});f.addEventListener('touchstart',()=>stop(3000),{passive:true});
+    document.addEventListener('click',e=>{if(e.target.closest('[data-row="feed"]'))stop(1600);},true);
+    if('IntersectionObserver' in window)new IntersectionObserver(es=>seen=es[0].isIntersecting).observe(f);
+    const step=t=>{const dt=Math.min(50,t-last);last=t;
+      if(!calm&&seen&&!document.hidden){if(over||t<hold){if(Math.abs(f.scrollLeft-pos)>1)settle();}else{pos+=dt*.045;f.scrollLeft=pos;if(Math.abs(f.scrollLeft-pos)>2)pos=f.scrollLeft;settle();}}
+      requestAnimationFrame(step);};
+    requestAnimationFrame(t=>{last=t;step(t);});}
 
   /* ---- jackpot counters ---- */
   const jsets=[['EGT Jackpot',[1048688079,48688079,1232,8079]],['Daily Jackpot',[73455012,9120455,88140,12075]],['Mega Jackpot',[2590312245,311204870,412660,30915]]];
   let jset=0,jv=[...jsets[0][1]];
   const jfmt=c=>{const s=(c/100).toFixed(2).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,',')+','+s[1];};
-  const jdraw=()=>jv.forEach((v,i)=>$('j'+i).textContent=jfmt(v));
-  setInterval(()=>{if(document.hidden)return;jv=jv.map((v,i)=>v+Math.floor(rnd(0,[43,17,3,2][i]+1)));jdraw();},calm?2000:110);
+  /* each character sits in its own slot; a changed one rolls in from below while the old one leaves upwards */
+  const jdraw=()=>jv.forEach((v,i)=>{const el=$('j'+i),t=jfmt(v);el.setAttribute('aria-label',t);
+    if(el.children.length!==t.length){el.innerHTML=[...t].map(c=>`<i class="jc" data-c="${c}" aria-hidden="true"><b class="n">${c}</b></i>`).join('');return;}
+    [...t].forEach((c,k)=>{const sl=el.children[k];if(sl.dataset.c===c)return;const o=sl.dataset.c;sl.dataset.c=c;sl.innerHTML=`<b class="o">${o}</b><b class="n in">${c}</b>`;});});
+  jdraw();
+  setInterval(()=>{if(document.hidden)return;jv=jv.map((v,i)=>v+Math.floor(rnd(1,[390,150,27,14][i]+1)));jdraw();},calm?2000:1000);
   document.addEventListener('click',e=>{const b=e.target.closest('[data-jp]');if(!b)return;jset=(jset+ +b.dataset.jp+jsets.length)%jsets.length;jv=[...jsets[jset][1]];$('jname').textContent=jsets[jset][0];jdraw();
     document.querySelectorAll('.jbox').forEach(x=>{x.classList.remove('bump');void x.offsetWidth;x.classList.add('bump');});});
 
@@ -621,7 +639,14 @@
     if(a.id==='sportlink'){const sub=$('sportsub');sub.hidden=!sub.hidden;a.classList.toggle('open',!sub.hidden);dispatchEvent(new Event('resize'));return;}
     const scope=a.closest('.sub')||document.querySelector('.nav');
     (a.closest('.sub')?scope.querySelectorAll('a'):document.querySelectorAll('.nav>a,.nav .grp a')).forEach(x=>x.classList.remove('on'));a.classList.add('on');});
-  $('collapse').addEventListener('click',()=>document.querySelector('.body').classList.toggle('mini'));
+  /* Collapse / expand. The layout switches once; the content then glides to its new place with a transform,
+     so the browser does not re-lay-out the whole page on every frame. */
+  $('collapse').addEventListener('click',()=>{const body=document.querySelector('.body'),main=document.querySelector('.main');
+    const a=main.getBoundingClientRect();body.classList.toggle('mini');
+    if(calm||innerWidth<1200||!main.animate)return;
+    const b=main.getBoundingClientRect();main.style.transform='translate(100px,0)';const k=(main.getBoundingClientRect().left-b.left)/100||1;main.style.transform='';
+    main.style.transformOrigin=`0 ${((innerHeight/2-b.top)/k).toFixed(1)}px`;
+    main.animate([{transform:`translate(${((a.left-b.left)/k).toFixed(2)}px,0) scale(${(a.width/b.width).toFixed(5)})`},{transform:'none'}],{duration:500,easing:'cubic-bezier(.45,0,.25,1)'});});
 
   /* ---- one click handler for everything else ---- */
   const drawer=on=>{const ph=innerWidth<1200;document.body.classList.toggle('drawer',on);$('scrim').hidden=!on||ph;$('mm').hidden=!on||!ph;if(on&&ph)drawMm();};

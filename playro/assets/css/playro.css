@@ -1624,3 +1624,96 @@ svg.mi{display:block;flex:none}
 /* odds: colour change only on hover, no lift */
 .odd:hover{transform:none;box-shadow:none}
 .match:hover{transform:none}
+
+/* category tiles: soft red glow in the bottom-right corner, same red as the Hot tag */
+.cat{background:radial-gradient(120% 130% at 100% 100%,#d9003699 0%,#d9003633 38%,transparent 68%),var(--pl-surface)}
+.cat:hover{background:radial-gradient(120% 130% at 100% 100%,#d90036b3 0%,#d9003640 40%,transparent 70%),var(--pl-surface-2)}
+.cat,.cat:hover{background-origin:border-box;background-repeat:no-repeat}
+
+/* wheel: slow radio waves travelling outwards from the inner ring */
+.wheel .wave{position:absolute;left:calc(50% - 7px);top:56.3px;width:783px;height:814px;margin-left:-391.5px;border-radius:50%;border:1.5px solid var(--pl-brand);pointer-events:none;opacity:0;animation:radiowave 7.5s cubic-bezier(.25,.5,.4,1) infinite}
+.wheel .wave:nth-of-type(2){animation-delay:2.5s}
+.wheel .wave:nth-of-type(3){animation-delay:5s}
+@keyframes radiowave{0%{transform:scale(.9);opacity:0}12%{opacity:.5}100%{transform:scale(1.42);opacity:0}}
+@media (max-width:1199px){.wheel .wave{display:none}}
+.wheel .ring.a,.wheel .ring.b{display:none}
+
+/* jackpot counters: every changed character rolls up from below */
+.jbox span{display:inline-flex;white-space:nowrap}
+.jc{position:relative;display:inline-block;height:1.25em;line-height:1.25em;overflow:hidden;font-style:normal;vertical-align:top}
+.jc b{display:block;font-weight:inherit}
+.jc .o{position:absolute;left:0;top:0;animation:jout .5s cubic-bezier(.3,.7,.2,1) forwards}
+.jc .n.in{animation:jin .5s cubic-bezier(.3,.7,.2,1)}
+@keyframes jin{from{transform:translateY(100%)}}
+@keyframes jout{to{transform:translateY(-100%)}}
+.jbox.bump span{animation:none}
+.demohint{margin:0;text-align:center;font-size:13px;color:var(--pl-text-muted)}
+.demohint b{color:var(--pl-brand);font-weight:600}
+
+/* menu collapse / expand: the block slides between its two widths instead of snapping */
+@media (min-width:1200px){
+  .side{transition:padding .5s cubic-bezier(.45,0,.25,1)}
+  .side .l{display:inline-block;max-width:190px;overflow:hidden;white-space:nowrap;transition:max-width .5s cubic-bezier(.45,0,.25,1),opacity .25s}
+  .side .promos{max-height:140px;transition:max-height .5s cubic-bezier(.45,0,.25,1),opacity .25s}
+  .nav a,.side .foot a{transition:padding .5s cubic-bezier(.45,0,.25,1),gap .5s,background .15s,color .15s}
+  .nav .chev{transition:transform .2s,opacity .2s,width .5s}
+  .collapse{transition:left .5s cubic-bezier(.45,0,.25,1),top .5s,transform .5s,background .15s}
+  .mini .side .l{display:inline-block;max-width:0;opacity:0}
+  .mini .side .promos{display:flex;max-height:0;opacity:0;overflow:hidden;pointer-events:none}
+  .mini .nav .chev{display:block;width:0;opacity:0;margin:0}
+  .mini .nav a,.mini .side .foot a{gap:0}
+}
+
+/* ================= Sidebar, latest System 2 "Menu Styles" (Playro colours) ================= */
+.dbonus{position:relative;display:flex;align-items:center;gap:14px;height:max(52px,calc(77px*var(--d,1)));padding:0 14px;border-radius:10px;background:linear-gradient(112deg,#4a4d54,#2B2D32 86%);flex:none;overflow:hidden;transition:padding .5s cubic-bezier(.45,0,.25,1),gap .5s,filter .15s}
+.dbonus::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(200deg,var(--pl-brand) 0%,var(--pl-brand) 22%,transparent 46%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.dbonus img{width:50px;height:50px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 6px #0008);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.dbonus:hover{filter:brightness(1.12)}
+.dbonus:hover img{transform:scale(1.12) rotate(-6deg)}
+.dbonus .l{line-height:1.15}
+.dbonus b{display:block;font-size:19px;font-weight:500;color:var(--pl-brand)}
+.dbonus strong{display:block;font-size:21px;font-weight:500;color:var(--pl-text)}
+.collapse{left:247px;top:calc(10px + max(52px,77px*var(--d,1)) - 12px)}
+/* Sport opened: one lighter block with its sub-items on a guide line */
+.nav a.open{background:var(--pl-surface-2);color:var(--pl-text);border-radius:8px 8px 0 0}
+.nav a.open .ic svg.mi,.nav a.open .chev{color:var(--pl-brand)}
+.nav .sub{position:relative;margin-top:calc(-6px*var(--d,1));padding:4px 0 6px 52px;gap:0;background:#232428;border-radius:0 0 8px 8px;animation:rise .25s both}
+.nav .sub::before{content:"";position:absolute;left:34px;top:8px;bottom:10px;width:1px;background:#ffffff26}
+.nav .sub a{gap:9px;font-size:14px;font-weight:500;color:var(--pl-text);padding:8px 10px 8px 0}
+.nav .sub a::before{content:"";width:12px;height:12px;border-radius:3px;border:1.5px solid #A9ABB0;flex:none;transition:border-color .15s,background .15s}
+.nav .sub a:hover{padding-left:4px;background:none;color:var(--pl-brand)}
+.nav .sub a:hover::before{border-color:var(--pl-brand);background:#fcc90033}
+/* install-app row above the footer */
+.approw{display:flex;align-items:center;gap:12px;height:max(48px,calc(69px*var(--d,1)));padding:0 12px 0 10px;border-radius:8px;background:var(--pl-surface-2);flex:none;transition:background .15s,padding .5s,gap .5s}
+.approw i{width:40px;height:40px;border-radius:8px;background:#0A0A0C;display:grid;place-items:center;flex:none;color:var(--pl-brand)}
+.approw i svg{width:20px;height:20px}
+.approw .l{flex:1;white-space:normal;line-height:1.15}
+.approw b{display:block;font-size:14px;font-weight:600}
+.approw small{display:block;font-size:12px;color:var(--pl-text-muted)}
+.approw em{font-style:normal;color:var(--pl-brand)}
+.approw .go2{width:16px;height:16px;flex:none;transition:transform .2s}
+.approw:hover{background:var(--pl-surface-3)}
+.approw:hover .go2{transform:translateX(3px)}
+.side .foot{padding-top:calc(6px*var(--d,1))}
+/* collapsed rail */
+.fstile{display:none!important}
+@media (min-width:1200px){
+  .mini .dbonus{padding:0;gap:0;justify-content:center;height:50px;background:var(--pl-surface-2)}
+  .mini .dbonus::before{display:none}
+  .mini .dbonus img{width:34px;height:34px}
+  .mini .dbonus .l,.mini .approw{display:none}
+  .mini .collapse{left:44px;top:50px}
+  .mini .nav .fstile{display:flex!important;align-self:center;width:49px;height:46px;padding:0;justify-content:center;border-radius:10px;background:var(--pl-brand);color:var(--pl-on-brand)}
+  .mini .nav .fstile svg{width:26px;height:26px}
+  .mini .nav .fstile:hover{background:var(--pl-brand);filter:brightness(1.1);padding:0}
+  .mini .nav a.open{border-radius:8px}
+}
+
+/* cheaper collapse animation: only the menu block animates its own width; the page content moves with a transform */
+@media (min-width:1200px){
+  .side{width:273px;transition:width .5s cubic-bezier(.45,0,.25,1),padding .5s cubic-bezier(.45,0,.25,1);contain:layout;will-change:width}
+  .mini .side{width:72px}
+  .main{will-change:transform}
+}
+.win.new{animation:none}
+.win:hover{transform:none}
