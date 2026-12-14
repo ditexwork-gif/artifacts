@@ -1803,3 +1803,15 @@ svg.mi{display:block;flex:none}
 @media (max-width:360px){.hbeye{display:none}}
 /* Google Sans runs wider than the old face: slide headline a step smaller so it clears the art */
 @media (min-width:1200px){.slide .big{font-size:108px}.slide .t{font-size:52px;max-width:11ch}}
+
+/* ---- Playro logo (crown + wordmark) ---- */
+.hdr .logo{display:block;flex:none;overflow:hidden;line-height:0;transition:filter .15s,transform .15s}
+.hdr .logo img{display:block;height:46px;width:auto;max-width:none}
+.hdr .logo:hover{filter:brightness(1.12)}
+.fbrand .logo{display:block;line-height:0}.fbrand .logo img{display:block;height:40px;width:auto}
+@media (max-width:1199px){.hdr .logo img{height:38px}}
+@media (max-width:760px){
+  .hdr .logo img{height:32px}
+  /* logged in there is no room for the wordmark: show the crown and P only */
+  .hdr.in .logo{width:21px}
+}
