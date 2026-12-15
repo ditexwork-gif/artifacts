@@ -1815,3 +1815,29 @@ svg.mi{display:block;flex:none}
   /* logged in there is no room for the wordmark: show the crown and P only */
   .hdr.in .logo{width:21px}
 }
+
+/* ---- Avatar picker (opens from the picture in the profile menu) ---- */
+.avbtn{position:relative;padding:0;overflow:visible;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.avbtn>svg.av{display:block;width:100%;height:100%;border-radius:50%}
+.avbtn>i{position:absolute;right:-4px;bottom:-4px;width:26px;height:26px;border-radius:50%;background:var(--pl-brand);color:var(--pl-on-brand,#111);display:grid;place-items:center;border:2px solid var(--pl-surface)}
+.avbtn>i svg{width:13px;height:13px}
+.avbtn:hover{transform:scale(1.04);box-shadow:0 0 0 4px #fcc90033}
+.avov{z-index:90;grid-template-columns:minmax(0,420px)}
+.avm{align-items:center;gap:18px;padding:22px 24px 24px}
+.avh{align-self:stretch;display:flex;align-items:center;justify-content:space-between}
+.avh h2{font-size:18px;font-weight:600;margin:0}
+.avh .mx{color:var(--pl-text-muted);transition:color .15s,background .15s}.avh .mx:hover{color:#fff;background:var(--pl-surface-2)}
+.avnow{width:104px;height:104px;border-radius:50%;overflow:hidden;border:2px solid var(--pl-brand);box-shadow:0 0 0 6px #fcc9001f,0 10px 30px #0008;animation:rise .25s ease}
+.avnow svg{display:block;width:100%;height:100%}
+.avsub{margin:0;font-size:14px;color:var(--pl-text-muted)}
+.avg{align-self:stretch;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;justify-items:center}
+.avg button{position:relative;width:100%;max-width:62px;aspect-ratio:1;border-radius:50%;padding:0;border:2px solid var(--pl-surface-3);background:var(--pl-surface-2);transition:transform .15s,border-color .15s,box-shadow .15s}
+.avg button svg.av{display:block;width:100%;height:100%;border-radius:50%}
+.avg button:hover{transform:translateY(-2px);border-color:#fff6}
+.avg button.on{border-color:var(--pl-brand);box-shadow:0 0 0 3px #fcc90033}
+.avg button>i{position:absolute;right:-3px;top:-3px;width:20px;height:20px;border-radius:50%;background:var(--pl-brand);color:#111;display:grid;place-items:center;border:2px solid var(--pl-surface)}
+.avg button>i svg{width:11px;height:11px}
+.avgo{align-self:stretch;height:48px;border-radius:10px;background:var(--pl-brand);color:var(--pl-on-brand,#111);font:600 16px 'Google Sans',sans-serif;transition:filter .15s,transform .15s}
+.avgo:hover{filter:brightness(1.08)}.avgo:active{transform:scale(.99)}
+.avgo:disabled{background:var(--pl-surface-2);color:var(--pl-text-muted);cursor:default;filter:none;transform:none}
+@media (max-width:760px){.avg{gap:10px}.avm{padding:18px 16px 20px}}

@@ -211,6 +211,7 @@
 </div>
 
 <div class="mm" id="mm" role="dialog" aria-modal="true" aria-label="Menu" hidden></div>
+<div class="ov avov" id="avp" hidden></div>
 <div class="ov2" id="acct" hidden>
   <div class="apanel" role="dialog" aria-modal="true" aria-labelledby="at">
     <div class="ahead"><button class="aback" data-act="acctback" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b id="at">Profile</b><button class="mx" data-act="acctclose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke-linecap="round"/></svg></button></div>
@@ -308,6 +309,15 @@
   const closeBell=()=>{const p=$('npop');if(p)p.remove();const b=document.querySelector('.hbell');if(b)b.setAttribute('aria-expanded','false');};
   document.addEventListener('pointerdown',e=>{if($('npop')&&!e.target.closest('.hbellw'))closeBell();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBell();});
+  const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.500 6.500l4 4"/></svg>';
+  let avSel=0,avFrom=null;
+  const drawAvp=()=>{$('avp').innerHTML=`<div class="modal avm" role="dialog" aria-modal="true" aria-labelledby="avt"><div class="avh"><h2 id="avt">Avatar</h2><button class="mx" data-act="avclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <span class="avnow">${av(avSel)}</span><p class="avsub">Choose your avatar</p>
+    <div class="avg" role="radiogroup" aria-label="Avatars">${AV.map((_,i)=>`<button role="radio" aria-checked="${i===avSel}" class="${i===avSel?'on':''}" data-act="avpick" data-v="${i}" aria-label="Avatar ${i+1}">${av(i)}${i===avSel?'<i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 8.500l3 3 6-7"/></svg></i>':''}</button>`).join('')}</div>
+    <button class="avgo" data-act="avsave"${avSel===(user.av||0)?' disabled':''}>Choose</button></div>`;};
+  const closeAvp=()=>{$('avp').hidden=true;$('avp').innerHTML='';if(avFrom&&avFrom.isConnected)avFrom.focus();else{const b=document.querySelector('.avbtn');if(b)b.focus();}};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('avp').hidden){e.stopImmediatePropagation();closeAvp();}},true);
+  document.addEventListener('pointerdown',e=>{if(e.target===$('avp'))closeAvp();});
   const drawUser=()=>{
     document.querySelector('.hdr').classList.toggle('in',!!user);
     $('acts').innerHTML=user
@@ -442,7 +452,7 @@
   const wdFee=()=>atab==='iban'?0:NETS[wd.coin][wd.net][1];
   const wdSum=()=>`<div><span>Amount</span><b>${money(wd.amt)}</b></div><div><span>${atab==='iban'?'Bank fee':'Network fee ('+NETS[wd.coin][wd.net][0]+')'}</span><b>≈ ${money(wdFee())}</b></div><div class="tot"><span>You receive</span><b>${money(Math.max(0,wd.amt-wdFee()))}</b></div>`;
   const views={
-    menu:()=>`<div class="pmhead"><span class="avbig">${av(user.av||0)}</span><div class="pmu"><b>${esc(user.name)}</b><small>PIN: 123456<button class="ib" data-act="copy" aria-label="Copy username">${IC.copy}</button></small></div><button class="pmbal" data-act="hidebal" aria-label="Show or hide balance"><i>${IC.eye}</i><span><small>Balance</small><b id="pmbal">${hideBal?'••••••':money(user.bal)}</b></span></button></div><button class="msub pmdep" data-act="acct" data-v="deposit">DEPOSIT</button><div class="pmlist">${PM.map(([k,n,i,v])=>`<button class="mi-trigger" data-act="${k}"${v?` data-v="${v}"`:''}><i>${mi(MIK[i])}</i>${n}</button>`).join('')}</div>`,
+    menu:()=>`<div class="pmhead"><button class="avbig avbtn" data-act="avopen" aria-label="Change avatar">${av(user.av||0)}<i>${PEN}</i></button><div class="pmu"><b>${esc(user.name)}</b><small>PIN: 123456<button class="ib" data-act="copy" aria-label="Copy username">${IC.copy}</button></small></div><button class="pmbal" data-act="hidebal" aria-label="Show or hide balance"><i>${IC.eye}</i><span><small>Balance</small><b id="pmbal">${hideBal?'••••••':money(user.bal)}</b></span></button></div><button class="msub pmdep" data-act="acct" data-v="deposit">DEPOSIT</button><div class="pmlist">${PM.map(([k,n,i,v])=>`<button class="mi-trigger" data-act="${k}"${v?` data-v="${v}"`:''}><i>${mi(MIK[i])}</i>${n}</button>`).join('')}</div>`,
     promo:()=>`<label class="fld"><span>Promo code</span><input id="pcode" autocomplete="off" placeholder="Enter promo code"><em></em></label><button class="msub" data-act="promogo">APPLY</button><p class="mnote">Demo only: any code is accepted.</p>`,
     passcode:()=>`<div class="vcard"><div><b>Passcode login</b><p>Log in faster with a short passcode instead of your password on this device.</p></div><button class="tog${wd.pass?' on':''}" data-act="passtog" role="switch" aria-checked="${wd.pass}" aria-label="Passcode login"><i></i></button></div><p class="mnote">Demo only: no passcode is asked or stored.</p>`,
     profile:()=>`<div class="avrow"><span class="avbig">${av(user.av||0)}</span><div><b>${esc(user.name)}</b><small>Pick your avatar</small><div class="avpick">${AV.map((_,i)=>`<button class="${(user.av||0)===i?'on':''}" data-act="avset" data-v="${i}" aria-label="Avatar ${i+1}">${av(i)}</button>`).join('')}</div></div></div><div class="vcard"><div><b>SMS verification</b><p>Protects your account and lets you confirm transactions by message.</p></div>${user.verified?vok:`<button class="abtn" data-act="verify">Verify</button>`}</div>
@@ -719,6 +729,11 @@
       busy($('wdgo'),()=>{setBal(user.bal-a);addTx('Withdraw',-a,'Pending');user.tx[0].m=m;save();toast('Withdrawal of '+money(a)+' requested (demo).','ok');drawAcct();});},
     hf:b=>{hf=b.dataset.v;drawAcct();},
     avset:b=>{user.av=+b.dataset.v;save();drawUser();drawAcct();},
+    /* avatar picker: opens from the picture in the profile menu */
+    avopen:()=>{avSel=user.av||0;avFrom=document.activeElement;drawAvp();$('avp').hidden=false;const on=$('avp').querySelector('.avg .on');if(on)on.focus();},
+    avpick:b=>{avSel=+b.dataset.v;drawAvp();const on=$('avp').querySelector('.avg .on');if(on)on.focus();},
+    avsave:()=>{user.av=avSel;save();drawUser();drawAcct();closeAvp();},
+    avclose:()=>closeAvp(),
     story:b=>showStory(+b.dataset.v),
     stclose:()=>{$('stv').hidden=true;$('stcard').innerHTML='';},
     stprev:()=>showStory(stI-1),
